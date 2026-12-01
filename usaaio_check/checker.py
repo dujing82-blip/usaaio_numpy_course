@@ -15,7 +15,7 @@ def check_rules(fn, no_loops=False, no_linalg=False, no_matmul=False,
     try:
         tree = ast.parse(textwrap.dedent(inspect.getsource(fn)))
     except (OSError, TypeError, IndentationError, SyntaxError):
-        return ["source unavailable; rerun the definition cell"]
+        return ["the grader could not read your code. Run the answer cell again"]
     problems = []
     nodes = list(ast.walk(tree))
     loops = [n for n in nodes if isinstance(n, (ast.For, ast.AsyncFor, ast.While,
@@ -58,13 +58,13 @@ def check_rules(fn, no_loops=False, no_linalg=False, no_matmul=False,
 
 def _equal(got, expected, atol=1e-6, rtol=1e-6):
     if expected is None or isinstance(expected, (str, bool)):
-        assert type(got) is type(expected) and got == expected, "metadata differs"
+        assert type(got) is type(expected) and got == expected, "the returned value or its type does not match"
     elif isinstance(expected, dict):
-        assert isinstance(got, dict) and got.keys() == expected.keys(), "dictionary keys differ"
+        assert isinstance(got, dict) and got.keys() == expected.keys(), "the dictionary has missing or unexpected keys"
         for k in expected:
             _equal(got[k], expected[k], atol, rtol)
     elif isinstance(expected, (tuple, list)):
-        assert type(got) is type(expected) and len(got) == len(expected), "container type/length differs"
+        assert type(got) is type(expected) and len(got) == len(expected), "the returned list or tuple has the wrong type or length"
         for g, e in zip(got, expected):
             _equal(g, e, atol, rtol)
     elif hasattr(expected, "detach"):
@@ -73,7 +73,7 @@ def _equal(got, expected, atol=1e-6, rtol=1e-6):
         _equal(got.detach().cpu().numpy(), expected.detach().cpu().numpy(), atol, rtol)
     elif hasattr(expected, "index") and hasattr(expected, "to_numpy"):
         assert type(got) is type(expected), "expected a pandas result"
-        assert got.index.equals(expected.index), "pandas index differs"
+        assert got.index.equals(expected.index), "the returned pandas index does not match"
         _equal(got.to_numpy(), expected.to_numpy(), atol, rtol)
     elif isinstance(expected, np.ndarray):
         assert isinstance(got, np.ndarray), "expected a NumPy array"
@@ -81,17 +81,17 @@ def _equal(got, expected, atol=1e-6, rtol=1e-6):
         if expected.dtype.kind in "iub":
             assert got.dtype == expected.dtype, f"dtype {got.dtype}, expected {expected.dtype}"
         if expected.dtype.kind in "OUS":
-            assert np.array_equal(got, expected), "values differ"
+            assert np.array_equal(got, expected), "the returned values do not match"
         else:
-            assert np.allclose(got, expected, atol=atol, rtol=rtol, equal_nan=False), "values differ"
+            assert np.allclose(got, expected, atol=atol, rtol=rtol, equal_nan=False), "the returned values do not match"
     else:
         assert np.isscalar(got) and not isinstance(got, (str, bool)), "expected a numeric scalar"
-        assert np.allclose(got, expected, atol=atol, rtol=rtol), "values differ"
+        assert np.allclose(got, expected, atol=atol, rtol=rtol), "the returned values do not match"
 
 def grade(fn, cases, rules=None, atol=1e-6, rtol=1e-6, immutable=False):
     bad = check_rules(fn, **(rules or {}))
     if bad:
-        print(f"RULE VIOLATION in {fn.__name__}: {', '.join(bad)} -> 0 points on the real exam")
+        print(f"RULE VIOLATION in {fn.__name__}: {', '.join(bad)} — check the rules for this exercise.")
         return False
     ok = True
     for i, (args, expected) in enumerate(cases):
@@ -101,11 +101,11 @@ def grade(fn, cases, rules=None, atol=1e-6, rtol=1e-6, immutable=False):
             _equal(got, expected, atol, rtol)
             if immutable:
                 _equal(args, before, 0, 0)
-            print(f"  case {i+1}: PASS")
+            print(f"  Test case {i+1}: PASS")
         except Exception as e:
             ok = False
-            print(f"  case {i+1}: FAIL - {type(e).__name__}: {e}")
-    print("ALL PASS" if ok else "not yet")
+            print(f"  Test case {i+1}: FAIL - {type(e).__name__}: {e}")
+    print("ALL PASS" if ok else "Some checks did not pass.")
     return ok
 
 def show_shape(**arrays):

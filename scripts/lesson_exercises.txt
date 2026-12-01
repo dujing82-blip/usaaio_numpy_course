@@ -1,0 +1,403 @@
+# Each block contains the exercise ID, title, task, shapes, hint, and quick check.
+@1.1 Read an array’s shape and data type
+Write `describe(a)` to report four things about `a`, in this order: its shape, its number of axes, its total number of entries, and its data type as a string.
+The input can have any shape. Return a tuple containing a shape tuple, two integers, and a string.
+Look for NumPy attributes that already tell you these four things.
+For two rows of three `int32` numbers, expect `((2, 3), 2, 6, 'int32')`.
+@1.2 Make five useful arrays
+Write `build()` to return these arrays in order: a 2-by-3 grid of zeros, a 3-by-1 column of ones, the 3-by-3 identity matrix, values from 0 up to but not including 1 in steps of 0.1, and 101 evenly spaced values from 0 to 1 including both endpoints.
+There are no inputs. The five output shapes are `(2, 3)`, `(3, 1)`, `(3, 3)`, `(10,)`, and `(101,)`.
+Use `np.arange` when you know the step size. Use `np.linspace` when you know how many values you want.
+The identity matrix has ones on the diagonal and zeros everywhere else. Which of the last two arrays includes 1?
+@1.3 Generate the same random numbers again
+Write `seeded(seed, shape)` to make an array of standard normal random values. Set `np.random.seed(seed)` before calling `np.random.randn`. The same seed and shape should give the same numbers each time.
+The input `shape` is a tuple. The returned floating-point array has exactly that shape.
+`np.random.randn` takes each dimension as a separate argument. Use `*shape` to unpack the tuple.
+Call your function twice with seed `4` and shape `(2, 3)`. The two arrays should match.
+@1.4 Show the same values as a vector, a column, and a row
+Write `three_looks(v)` to return `v` as a one-dimensional array, then as a column, then as a row. Keep the values in their original order.
+The input is `(3,)`. Return arrays of shapes `(3,)`, `(3, 1)`, and `(1, 3)`, in that order.
+Reshaping changes how the values are grouped. It does not rearrange them.
+Use `[2, 4, 6]`. The column version should have three rows, while the row version should have just one.
+@1.5 Pick out a row, a column, and a block
+Write `pick(X)` to return the second row, the third column, the block in the first two rows and second and third columns, and the last column, in that order. Remember that Python counts indices from zero.
+For a `(3, 4)` input, return arrays of shapes `(4,)`, `(3,)`, `(2, 2)`, and `(3,)`.
+A colon by itself means “take everything along this axis.” An index of `-1` means “take the last entry.”
+Try `np.arange(12).reshape(3, 4)`. The third column should contain `2`, `6`, and `10`.
+@1.6 Replace values above a threshold
+Write `cap(arr, t, value)` to copy `arr` and replace every entry strictly greater than `t` with `value`. Leave entries equal to `t` alone, and do not change the original array.
+`arr` can have any shape. The result has the same shape.
+A Boolean mask is a True/False array. Use it to select all entries that need replacing at once.
+For `[0, 1, 2]`, a threshold of `1`, and a replacement of `9`, expect `[0, 1, 9]`. Check that the original still ends in `2`.
+@1.7 Split shuffled indices into training and test sets
+Write `split_indices(N, test_size, seed)` to shuffle the indices from `0` through `N - 1`. Set the seed with `np.random.seed(seed)` and shuffle with `np.random.permutation(N)`. Use the first `k = int(N * test_size)` entries for testing and the rest for training. Reset the generator with `np.random.seed()` before returning `(train_idx, test_idx)`.
+The training array has shape `(N - k,)`. The test array has shape `(k,)`.
+Shuffle once, then use two slices. Do not shuffle each group separately.
+For `N = 10` and `test_size = 0.3`, check that you have seven training indices and three test indices with no overlap.
+@1.8 Reshape and flatten six values
+Write `regroup(a)` to return the six values as a two-row, three-column grid, then as a column, then as a flat copy of the grid. Return the arrays in that order.
+The input is `(6,)`. The three outputs are `(2, 3)`, `(6, 1)`, and `(6,)`.
+In `reshape`, `-1` tells NumPy to work out the size of that axis for you.
+Flattening the grid should recover the same six values in the same order as the input.
+@1.9 Follow an array through four shape changes
+Write `shape_walk(arr)`. Remove axes of length 1 with `squeeze`, add a length-one axis at position `2`, swap axes `0` and `1`, then flatten. Each step starts with the previous result. Return the four shape tuples, not the arrays.
+Try an input of shape `(5, 8, 3, 1, 2)`. Your output is a tuple of four shape tuples. The function should also work when the other axis lengths change.
+Write down the axis lengths after each step. Number the axes again after removing or inserting one.
+All four steps should preserve the total number of entries. How many entries are in the final flat array?
+@1.10 Compare reshaping with transposing
+Write `which_moved(M)` to return `M` reshaped to `(3, 2)`, then `M` transposed. For `np.arange(6).reshape(2, 3)`, mark the positions where the two results differ in your written answer.
+`M` is `(2, 3)`. Both outputs are `(3, 2)`.
+Reshaping reads the values in the original order and groups them differently. Transposing swaps the roles of the row and column indices.
+Write out both results. Does having the same shape mean they have the same values in the same places?
+@1.11 Move the color channels to the front
+Write `to_chw(img)` to change an RGB image from height–width–channel order to channel–height–width order. Move axes without changing any pixel values.
+The input shape is `(H, W, 3)`. Return an array of shape `(3, H, W)`.
+In `np.transpose`, list the old axis numbers in the order you want them to appear.
+If a value starts at `img[i, j, c]`, it should end up at `out[c, i, j]`.
+@1.12 Join two arrays in three ways
+Write `join(a, b)` to put two vectors end to end, stack them as rows, and stack them as columns. Return those three results in that order.
+Both inputs are `(3,)`. The output shapes are `(6,)`, `(2, 3)`, and `(3, 2)`.
+`concatenate` extends an existing axis. `stack` creates a new one.
+With `a = [1, 2, 3]` and `b = [4, 5, 6]`, the first row of the column-stacked result should be `[1, 4]`.
+@1.13 Add a column of ones
+Write `add_ones(X)` to add a column of ones on the right side of `X`. In a linear model, this extra column lets you include a constant offset, often called a bias, in the same calculation as the other features.
+`X` has shape `(N, d)`. Return an array of shape `(N, d + 1)`.
+Make a column with the same number of rows as `X`, then join the arrays side by side.
+Check that the number of rows stays the same and that the new last column contains only ones.
+@1.14 Stack copies of a matrix vertically
+Write `tile_rows(W, k)` to stack `k` copies of the whole matrix `W` vertically. Keep the original row order within each copy.
+`W` has shape `(r, D)`. For positive `k`, return an array of shape `(k * r, D)`.
+Think about joining a list that contains the same array several times.
+For a two-row matrix and `k = 3`, check that the rows go `0, 1, 0, 1, 0, 1`, not `0, 0, 0, 1, 1, 1`.
+@1.15 Build space-time points for a physics-informed neural network
+Each row is a time and position pair `(t, x)`. Use 101 evenly spaced values from 0 to 1 for each coordinate. Write `ic_points()` for the starting time `t = 0` at every position. Write `bc_points()` for both ends of the interval at every time, listing all `x = 0` rows before all `x = 1` rows. Write `grid_points()` for every time-position pair, listing all positions for one time before moving to the next time.
+The three functions take no inputs. They return arrays of shapes `(101, 2)`, `(202, 2)`, and `(10201, 2)`, respectively.
+`np.meshgrid(..., indexing='ij')` gives one grid for time and one for position. Flatten both in the same order and pair their entries.
+Check the first two rows and the last row of each array. Does the time or the position change first?
+@2.1 Apply three activation functions to every entry
+Write `sigmoid(z)`, `relu(z)`, and `tanh_(z)`. Sigmoid maps a number to `1 / (1 + exp(-z))`. ReLU keeps positive values and replaces negative values with zero. For the third function, use NumPy’s hyperbolic tangent.
+`z` can have any shape. Each function returns an array of the same shape.
+NumPy operations such as `np.exp`, `np.maximum`, and `np.tanh` already work on every entry.
+For an input of zero, sigmoid returns `0.5`, while the other two return `0`.
+@2.2 Turn scores into probabilities with stable softmax
+Write `softmax(z)` to turn each group of scores along the last axis into probabilities. Exponentiate the scores and divide each group by its own sum. First subtract the largest score in each group to avoid overflow. This shift does not change the probabilities.
+The input and output both have shape `(..., K)`. Each group of `K` output values sums to 1.
+Keep the last axis at length one when finding the maximum and the sum so both results broadcast against the scores.
+Try `[1000, 1001, 1002]`. The probabilities should be finite, sum to 1, and be largest at the final entry.
+@2.3 Decide whether two shapes can broadcast
+Write `broadcast_result(shape_a, shape_b)` to return the result shape if the inputs can broadcast, or `None` if they cannot. Compare dimensions from right to left. Treat missing leading dimensions as 1. Equal dimensions match, and a dimension of 1 takes the size of the other dimension.
+The inputs are two shape tuples. Return another shape tuple or `None`.
+Plain Python loops are allowed here. You are checking axis sizes, not looping through array values.
+Check `(2, 3)` with `(3,)`, `(2, 3)` with `(2,)`, and `(0, 3)` with `(1, 3)`. In the last case, 1 expands to 0, not the other way around.
+@2.4 Build a table for all pairs
+Write `kernel_matrix(x)` to compare every entry of `x` with every other entry, including itself. For pair `(i, j)`, let `p = x[i] * x[j]` and calculate `(1 + p + 2*p**2)**2`. Use broadcasting to calculate all pairs at once.
+`x` is `(N,)`. The table is `(N, N)`.
+View the same vector as a column and as a row. Multiplying them element by element gives the pairwise products.
+The table should be symmetric. If any input entry is zero, its entire row should be ones.
+@2.5 Sum down columns and across rows
+Write `sums(A)` to return sums down the columns, sums across the rows, and the same row sums with the column axis kept at length one, in that order.
+`A` has shape `(N, d)`. Return shapes `(d,)`, `(N,)`, and `(N, 1)`.
+`axis` tells NumPy which axis to combine. `keepdims=True` leaves that axis in place at length one.
+For `[[1, 2, 3], [4, 5, 6]]`, check that the column sums are `[5, 7, 9]` and the row sums are `[6, 15]`.
+@2.6 Scale each column to the 0–1 range
+Write `minmax(X)` so that each column’s minimum becomes 0 and its maximum becomes 1. Subtract each column’s own minimum, then divide by its range. Assume every column has at least two different values.
+`X` and the result have shape `(N, d)`.
+Find one minimum and one maximum per column, not one pair for the whole table.
+Check the smallest and largest output values in each column separately.
+@2.7 Give every column mean 0 and standard deviation 1
+Write `standardize(X)` to subtract each column’s mean and divide by its population standard deviation (`ddof=0`). Assume no column is constant.
+`X` and the result have shape `(N, d)`.
+The column statistics have shape `(d,)`, so they can broadcast across all rows.
+Calculate the means and standard deviations of your result. Allow for tiny floating-point differences from 0 and 1.
+@2.8 Scale every row to length 1
+Write `unit_rows(V)` to divide each row by its own Euclidean length. That length is the square root of the sum of the squared entries. Assume none of the rows is all zeros.
+`V` and the result have shape `(N, d)`. The row lengths can be stored as `(N, 1)`.
+Keep the column axis at length one when summing, so each row divides by its own length.
+The row `[3, 4]` has length 5 and should become `[0.6, 0.8]`.
+@2.9 Turn probabilities into labels and measure accuracy
+Write `predict(p)` to give label 1 to probabilities at least `0.5` and label 0 to the rest. Write `accuracy(y_pred, y)` to return the fraction of labels that match, as a number between 0 and 1.
+Probabilities and label arrays have shape `(N,)`. `predict` returns `(N,)`, and `accuracy` returns one number.
+`np.where` can choose between two labels. When taking a mean, NumPy treats True as 1 and False as 0.
+Make sure `0.5` becomes label `1`. If two out of three labels match, accuracy should be about `0.667`.
+@2.10 Count values and filter rows in pandas
+Write `count_unknown(df)` to count the exact string `'unknown'` in every column. Write `odd_married_counts(df)` to keep rows where `marital` is `'married'` and `age` is odd, then count the values in the `y` column of those rows.
+The input is a pandas DataFrame. Return a Series indexed by column name in the first function and by observed `y` value in the second.
+Put parentheses around both comparisons before joining them with `&`.
+Compare the result against a tiny table you can count by hand. Do rows that meet only one condition get excluded?
+@2.11 Give each category its own column
+Write `one_hot(labels, categories)` to make a table with one row per label and one column per category in the supplied order. Put a 1 in the matching column and zeros elsewhere. All labels appear in `categories`, and there are no duplicate categories.
+`labels` has shape `(N,)`. With `K` categories, return an integer array of shape `(N, K)`.
+Use broadcasting to compare a column of labels with a row of categories.
+Every row should contain exactly one 1. Swapping the order of the categories should swap the corresponding columns.
+@2.12 Apply a linear layer with broadcasting
+Write `affine_bc(x, W, b)` to compute the same result as `x @ W.T + b`, using elementwise multiplication, a sum, and broadcasting instead of matrix multiplication. Change only the last feature axis of `x`, leaving any earlier axes alone.
+`x` has shape `(..., in)`, `W` is `(out, in)`, and `b` is `(out,)`. Return shape `(..., out)`.
+Add a new last axis to `x` so each input feature can multiply a weight for every output feature. Then sum over input features.
+If `x` is `(10, 20, 3)` and `W` is `(2, 3)`, the output should be `(10, 20, 2)`.
+@3.1 Compute a dot product three ways
+Write `dot3(x, y)` to return the dot product three ways: with `np.dot`, with `@`, and by multiplying matching entries and adding the products. Return the answers in that order.
+Both vectors have shape `(d,)`. Return three scalars in a tuple.
+For vectors, a dot product adds up the products of matching entries. It does not return a vector.
+For `[1, 2, 3]` and `[4, 5, 6]`, all three methods should give `32`.
+@3.2 Compare the directions of two vectors
+Write `cosine(x, y)` to measure how closely two nonzero vectors point in the same direction. Divide their dot product by the product of their lengths.
+Both inputs are `(d,)`. Return one number between −1 and 1, up to rounding.
+A vector’s dot product with itself is its squared length.
+Use `[1, 0]` and `[0, 1]` to check that perpendicular vectors give `0`.
+@3.3 Multiply a matrix by a vector and add a bias
+Write `affine(W, x, b)` to compute `W @ x + b`. First work through this small example by hand, then try your function with the same numbers. `W = [[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 1, 1]]`, `x = [1, 2, 3, 4, 5]`, and `b = [0, 1, 8]`.
+`W` is `(out, in)`, `x` is `(in,)`, and `b` is `(out,)`. Return `(out,)`.
+Take the dot product of each row of `W` with `x`, then add that row’s bias.
+The worked example should give `[1, 3, 20]`.
+@3.4 Predict the shape of a matrix product
+Write `matmul_shape(sa, sb)` to decide whether two matrices can be multiplied in the given order. Return the result’s shape, or `None` if the input shapes are not both two-dimensional or if their inner sizes do not match.
+Both inputs are shape tuples. Valid inputs `(M, N)` and `(N, P)` give `(M, P)`.
+The number of columns in the first matrix must equal the number of rows in the second.
+Try `(2, 3)` with `(3, 4)`, then `(2, 3)` with `(2, 4)`.
+@3.5 Compare matrix multiplication with elementwise multiplication
+Write `both(B, C)` to return `B @ C` followed by `B * C`. Try `B = [[1, 2], [3, 4]]` and `C = [[0, 1], [1, 0]]` to see how different the results are.
+Both inputs and both outputs have shape `(d, d)`.
+`@` pairs a row with a column and adds the products. `*` just multiplies entries in the same position.
+For the example, `B @ C` swaps the columns of `B`, while `B * C` sets the diagonal entries to zero.
+@3.6 Compare features with features and samples with samples
+Write `grams(X)` to return `X.T @ X` and then `X @ X.T`. These two Gram matrices hold dot products. The first compares feature columns, and the second compares sample rows.
+`X` is `(N, d)`, with `N` samples and `d` features. The outputs are `(d, d)` and `(N, N)`.
+Write down the sizes on each side of `@`. The shared inner size disappears from the result.
+Both results should be symmetric. Which one has a diagonal entry for each sample?
+@3.7 Scale each row and add the rows together
+Write two separate functions. `weighted_rows(X, r)` computes `X.T @ r`. `weighted_rows_pure(X, r)` computes the same result by multiplying each row by its own weight from `r`, then adding the scaled rows together.
+`X` is `(N, d)` and `r` is `(N,)`. Each function returns `(d,)`.
+For the second version, add a length-one axis to `r` so that the same multiplier applies to every entry in a row.
+For `X = [[1, 2], [3, 4]]` and `r = [2, 1]`, both methods should give `[5, 8]`.
+@3.8 Find the gradient of mean squared error without matrix multiplication
+Write `my_fun_derivative(X, y, theta)` to return the gradient of mean squared error with respect to `theta`. The gradient has one entry per feature. Compute each prediction by multiplying a row of `X` by `theta` and summing. Let the residual be `y` minus the prediction. Multiply each feature row by its residual, add across samples, and scale by `-2 / N`.
+`X` is `(N, d)`, `y` is `(N,)`, and `theta` is `(d,)`. Return `(d,)`.
+The same residual should multiply every feature in its sample row. A residual column is useful for broadcasting.
+If the predictions already match `y` exactly, every entry of the gradient should be zero.
+@3.9 Build a table of pairwise dot products without matrix multiplication
+Write `sim_matrix(W)` to compare every row of `W` with every row, including itself. Each result entry is a dot product. Compute it with broadcasting and a sum, without forming a matrix product.
+`W` has shape `(N, d)`. Return a symmetric matrix of shape `(N, N)`.
+Give the two views of `W` shapes `(N, 1, d)` and `(1, N, d)` to line up every pair of rows.
+The diagonal contains each row’s squared length. It should be all ones when every row has length 1.
+@3.10 Compute attention scores for a batch
+Write `attn_scores(Q, K)` to compare every query with every key in the same batch item and head. Swap the last two axes of `K`, multiply, and divide the scores by the square root of the feature count `d`.
+`Q` is `(B, H, L1, d)` and `K` is `(B, H, L2, d)`. Return `(B, H, L1, L2)`.
+`B` and `H` stand for batch and head. Those axes stay in place. Only the last two axes act as matrix axes.
+When `L1 = 3` and `L2 = 4`, each batch item and head should have a 3-by-4 score table.
+@3.11 Build a matrix that rearranges entries
+Write `perm_matrix(order)` to make a matrix `P` such that `P @ x` is the same as `x[order]` for any vector `x`. The entries of `order` are the original zero-based positions in the order you want them.
+`order` has length `N`. Return a matrix of shape `(N, N)`.
+Each row of the identity matrix picks out one entry of a vector. Put those rows in the requested order.
+For `order = [2, 3, 1, 0]`, check that `P @ [10, 20, 30, 40]` gives `[30, 40, 20, 10]`.
+@3.12 Add outer products to build a matrix
+Write `outer_sum(us, vs)` to take two equally long lists of vectors. For each pair, form the outer product, whose entry `(i, j)` is `u[i] * v[j]`. Return the sum across all pairs. Try rebuilding the 3-by-4 matrix whose product with `x` is `[x[2] - x[3], x[3], x[0] + 2*x[1]]`.
+There are `k` pairs. Each `u` is `(M,)` and each `v` is `(N,)`. Return `(M, N)`.
+If you stack each list into a matrix of rows, the sum of outer products becomes one matrix product.
+For the 3-by-4 example, try taking each `u` as a different column of the identity matrix and each `v` as the corresponding row of the target matrix.
+@3.13 Read, build, and replace diagonals
+Write `diag_tools(M, v)` to return a diagonal matrix built from `v`, the diagonal entries of `M`, and the trace of `M` (the sum of its diagonal entries), in that order. Write `kill_diag(S)` to copy a floating-point matrix and replace its diagonal with negative infinity. Do not change the input.
+`M` is `(d, d)` and `v` is `(d,)`. The first function returns `(d, d)`, `(d,)`, and a scalar. The second returns a matrix with the same shape as `S`.
+`np.diag` does different things for a vector and a matrix. `np.fill_diagonal` changes the array you give it.
+For `[[1, 2], [3, 4]]`, the diagonal is `[1, 4]` and the trace is `5`.
+@5.1 Build a linear layer in NumPy
+Complete `My_Linear_NumPy`. In the constructor, store `in_features` and `out_features`, call `np.random.seed(random_seed)` (default `42`), then draw standard normal entries for `weight` and `bias`, in that order. In `forward(x)`, compute `x @ self.weight.T + self.bias`. Work on the last axis so the same layer can handle one vector, a batch, or a batch of sequences.
+The weight is `(out, in)` and the bias is `(out,)`. The input is `(..., in)` and the output is `(..., out)`.
+Each weight row gives the coefficients for one output feature. The same bias is added at every leading position.
+For an input of shape `(10, 20, 3)` and two output features, expect `(10, 20, 2)`.
+@5.2 Count a model’s trainable numbers
+Write four parameter counters. `n_params_linear(in_, out, bias)` counts a linear layer, with an optional bias. `n_params_mlp(sizes)` counts the linear layers between each pair of neighboring sizes, including biases. `n_params_conv(in_c, out_c, k, bias)` counts a standard 2D convolution with square `k`-by-`k` filters and an optional bias. `n_params_ffn(d, f)` counts two bias-free layers that map `d` to `f` and back to `d`.
+Each function returns one integer. `sizes` is a list of layer widths, including the input and output widths.
+Count one parameter per weight entry and, if present, one bias per output feature or output channel.
+A linear layer from 3 inputs to 2 outputs has 6 weights and 2 biases if bias is enabled.
+@5.3 Reuse the same weights in two directions
+Write `symmetric_forward(W, x)` to apply `W` and then its transpose, with no bias. For column-vector notation this is `W.T @ W @ x`. In NumPy, use the row-vector form `x @ W.T @ W` so a batch of row vectors works too.
+`W` is `(out, in)`. `x` is `(in,)` or `(B, in)`, and the result has the same shape as `x`.
+Think of the first product as mapping into a new feature space and the second as mapping back using the same weights.
+Use a `(2, 3)` weight matrix. The output of the first product has 2 features, but the final result has 3 again.
+@5.4 Fit a line with gradient descent
+Write `fit_gd(X, y, lr, n_iter)`. Start with a zero weight vector `theta`. At each step, find the gradient of mean squared error, `(-2 / N) * X.T @ (y - X @ theta)`, and subtract `lr` times that gradient. Record the mean squared error **after** each update. Return `(theta, loss_history)`, then run the plot cell to see how the loss changes.
+`X` is `(N, d)` and `y` is `(N,)`. `theta` is `(d,)` and the history is `(n_iter,)`.
+Use one loop over steps. Each step uses the whole dataset, so there is no need for an inner loop over rows.
+On the supplied practice data, the final loss should be lower than the first loss.
+@5.5 Train a logistic regression classifier two ways
+Write `my_sigmoid(z)` and complete `My_Log_Reg`. The constructor accepts `'GD'` or `'Newton'` and raises `ValueError('Invalid solver')` for any other choice. In `fit`, start `coef_` at zero. At each step, compute probabilities `z = my_sigmoid(X @ coef_)` and the gradient `X.T @ (z - y)`. For GD, subtract `lr * grad`. For Newton, build `H = X.T @ np.diag(z * (1 - z)) @ X` and subtract `np.linalg.inv(H) @ grad`. Return `self`. In `predict`, use `np.where` to assign label 1 at probabilities of 0.5 or more. In `score`, return the fraction of correct labels.
+`X` is `(N, d)` and `y` is `(N,)`. `coef_` is `(d,)`, predictions are `(N,)`, and the score is one number.
+Both solvers use the same gradient. Newton also uses a matrix of second derivatives, called the Hessian, to choose the update.
+Check that your score is between 0 and 1 and matches the mean of `predict(X) == y`. The practice labels include a few flips to help the Newton calculation stay well-behaved.
+@5.6 Build multi-head attention in NumPy
+Write `mha_numpy(x, y, WQ, WK, WV, WO, H)`. Project `x` to queries and `y` to keys and values using the given weights. Split each projection into `H` heads of width `d`. For each head, take query–key dot products, divide by `sqrt(d)`, and apply stable softmax over the keys. Use those probabilities to average the value vectors. Merge the heads and apply `WO`. Add a shape comment after every line of the function body. Check those comments yourself because the grader checks the output values.
+`x` is `(B, L1, D)` and `y` is `(B, L2, D)`. `WQ`, `WK`, and `WV` are `(H*d, D)`, and `WO` is `(D1, H*d)`. Return `(B, L1, D1)`.
+Put tensors in batch–head–sequence–feature order before computing scores. In the score table, each query has a probability distribution over all keys.
+Scores should have shape `(B, H, L1, L2)`. After softmax, each group of `L2` probabilities should sum to 1.
+@5.7 Share keys and values across query heads
+Write `gqa_numpy(x, y, WQ, WK, WV, WO, H, G)` for grouped-query attention. Keep `H` query heads but only `G` key and value heads. `H` is divisible by `G`, and heads are ordered by repeat index first, then group index. Split the projected query heads into axes `(H // G, G)` and give keys and values a length-one repeat axis so they broadcast. Otherwise use the same attention steps as in Exercise 5.6.
+`x` is `(B, L1, D)` and `y` is `(B, L2, D)`. `WQ` is `(H*d, D)`, `WK` and `WV` are `(G*d, D)`, and `WO` is `(D1, H*d)`. Return `(B, L1, D1)`.
+Before the score calculation, a useful order is batch, repeat, group, sequence, features. Only the repeat axis differs between queries and keys or values.
+When `G == H` and the weights match, the result should agree with ordinary multi-head attention.
+@5.8 Find each token’s closest other token
+Write `nearest_dict(tokens, W)` to return a dictionary that maps each token to the most similar **other** token. Each row of `W` is already a unit vector. Compare rows with dot products, rule out the token itself, and select the largest remaining score in each row.
+There are `N` token names and `W` is `(N, d)`. The result is a dictionary with one entry per token.
+Set the similarity table’s diagonal to negative infinity before calling `argmax`. Save the dictionary comprehension for the final return.
+Check that no token maps to itself. If there is a tie, NumPy’s `argmax` picks the first maximum.
+@5.9 Compress a table of word vectors
+Write `compress_embeddings(vectors)` to scale every row to length 1, giving `W`, and build the pairwise dot-product table `S`. Next, take the reduced SVD of `W` to get `U`, `s`, and `Vt`. Use those results to get the eigenvectors `Q` and eigenvalues `lam` for the reduced decomposition of `S`, calculate the sum of squared entries in `S`, and make the relative squared error curve for ranks 1 through `d`. Return `(W, S, U, s, Vt, Q, lam, norm_sq, curve)`, then plot the curve. Do not use `np.linalg` for row normalization. You may use it for SVD.
+The input and `W` are `(N, d)` with `N >= d`. `S` is `(N, N)`, `U` and `Q` are `(N, d)`, `Vt` is `(d, d)`, and `s`, `lam`, and `curve` are `(d,)`. `norm_sq` is one number.
+Use broadcasting to build `S`. Exercises 4.8 and 4.9 explain how the singular values of `W` give the norm and error curve for `S`.
+Check that the diagonal of `S` is all ones and that the error curve never rises and ends near zero.
+@5.10 Turn RGB images into a batch
+Write `to_batch(images)` to move the color channels to the front of each image, rescale its pixel values from `[0, 255]` to `[-1, 1]`, and stack the results into a floating-point batch. A loop or comprehension over the images is allowed.
+Each of the `B` inputs has shape `(224, 224, 3)` and dtype `uint8`. Return `(B, 3, 224, 224)`.
+Change the axis order before stacking. Dividing by `255` first maps the pixels to `[0, 1]`.
+Check that a pixel of 0 becomes −1, a pixel of 255 becomes 1, and each color channel lands in the right place.
+@5.11 Classify points using the three sides of a triangle
+Write `inside_triangle(P, variant=1)` to return 1 for a point inside or on the edge of a triangle, and 0 otherwise. Variant 1 uses vertices `(0, 0)`, `(1, 0)`, and `(0, 2)`. Variant 2 uses `(0, 0)`, `(3, 1)`, and `(1, 5)`. For each edge, find an inequality that is true on the inside. Use the three inequalities to build a weight matrix `W` and bias `b`. Apply the tests together and mark a point as inside only when all three pass.
+`P` is `(B, 2)`, `W` is `(3, 2)`, and `b` is `(3,)`. Return an integer label array of shape `(B,)`.
+Make each edge test of the form `score >= 0`. Multiplying three 0/1 results works like an AND operation.
+All three vertices should be classified as inside. Choose an obvious point outside each triangle to catch reversed inequalities.
+@5.12 Change how sharply softmax favors the largest score
+Write `softmax_T(z, tau)` to divide the scores by a positive temperature `tau`, then apply stable softmax along the last axis. A lower temperature makes differences matter more. A higher temperature makes the probabilities more similar.
+`z` is `(..., K)`, `tau` is a positive scalar, and the output is `(..., K)`.
+After scaling, subtract the maximum in each group before exponentiating.
+For `[1, 2, 4]`, a very small temperature should put nearly all the probability on the last entry. A very large temperature should give nearly equal probabilities.
+@5.13 Measure how well images and captions match
+Write `clip_loss(I, T, log_tau)`. Row `i` of `I` and row `i` of `T` are a matching image and caption. Normalize every row to length 1, then use `I @ T.T` to score all possible pairs. Divide the scores by `exp(log_tau)`, because `log_tau` stores the log of the temperature. Compute stable log-softmax across the rows and across the columns. In each direction, take the mean negative log probability of the correct matches and average the two losses.
+`I` and `T` both have shape `(B, d)`. The score table is `(B, B)` and both `log_tau` and the final loss are scalars.
+The correct matches sit on the diagonal. One direction treats each image as the query, and the other treats each caption as the query.
+If you swap two captions without swapping the images, the diagonal no longer holds the same pairings. What should happen to the loss for a set of well-matched embeddings?
+@7.1 Repeat familiar NumPy tasks in PyTorch
+Complete six functions using tensors. `torch_regroup` returns six values in a `(2, 3)` grid, a `(6, 1)` column, and a flat array. `torch_shape_walk` removes length-one axes, inserts one at index `2`, swaps axes `0` and `1`, then flattens, returning the four shapes. `torch_join` joins two vectors end to end, as rows, and as columns. `torch_unit_rows` scales nonzero rows to length 1. `torch_sim_matrix` builds a table of dot products between rows. `torch_to_chw` moves image channels to the front.
+Use the same shapes as in NumPy Exercises 1.8, 1.9, 1.12, 2.8, 3.9, and 1.11, respectively. Return tensors except for the four shape tuples in `torch_shape_walk`.
+PyTorch uses `dim` and `keepdim` where NumPy uses `axis` and `keepdims`. Use `unsqueeze` to add an axis of length one.
+Try your PyTorch and NumPy versions on the same tiny inputs. The values and shapes should agree.
+@7.2 Build a ReLU, a threshold unit, and a linear layer
+Make three subclasses of `nn.Module`. `My_ReLU` keeps positive values and replaces negative ones with zero. `My_Threshold` returns floating-point 1 for values at or above zero and 0 otherwise. `My_Linear` computes `x @ weight.T` and adds a bias if enabled. Use `nn.Parameter` for the trainable tensors. Initialize weights from a normal distribution with mean 0 and standard deviation `1 / sqrt(in_features)`. Start biases at zero. If `bias=False`, set `self.bias` to `None`.
+The two activation modules keep the input shape. For `My_Linear`, the input is `(..., in)`, the weight is `(out, in)`, and the output is `(..., out)`. The optional bias is `(out,)`.
+Call `super().__init__()` before assigning parameters. For ReLU, make a zero tensor that matches the input.
+On `[-1, 0, 2]`, check that ReLU gives `[0, 0, 2]` and the threshold unit gives `[0, 1, 1]`.
+@7.3 Train a small network to fit a noisy sine wave
+Build `My_MLP_Model` with `nn.Sequential`: a linear layer from 1 feature to 32, a `Tanh` activation, and a linear layer back to 1 feature. In `train_mlp(x, y, epochs=80)`, set the PyTorch seed to 42, make a model and an Adam optimizer with learning rate `0.03`, and train on the full batch each epoch. Use mean squared error, record one loss per epoch, and print the loss every 10 epochs with four decimal places. Return the trained model and the loss history, then use the plot cell.
+`x` and `y` are both `(N, 1)`. The model’s output is `(N, 1)`. Return the model and a NumPy loss array of shape `(epochs,)`.
+Each epoch clears the old gradients, makes a prediction, measures the loss, computes gradients, and updates the weights.
+The final loss should be lower than the first. For 40 epochs, your function should print four lines.
+@7.4 Compute first, second, and third derivatives
+Write `scalar_derivatives(p_value, q_value)` for `f(p, q) = p² + q³ + p*q²`. Use PyTorch to return `f_p`, `f_q`, `f_pp`, `f_qq`, `f_pq`, and `f_qqq` in that order as plain Python numbers. Also write `vector_derivatives(x)` for the elementwise function `g = x²`. Return its first and second derivative at every entry of `x` as two tensors detached from the computation graph.
+The first function takes two numbers and returns six numbers. The second takes a `(d,)` tensor and returns two `(d,)` tensors.
+Use `create_graph=True` on a derivative if you still need to differentiate it. Summing an elementwise result gives `autograd.grad` a scalar to start from.
+For `(p, q) = (1, 2)`, expect `(6, 16, 2, 14, 4, 6)`. In particular, `f_qq = 6*q + 2*p = 14`. For `x²`, the first derivative is `2*x` and the second is 2 everywhere.
+@7.5 Turn multi-head attention into a PyTorch module
+Build `MyMHA(D, D1, H, d)` as an `nn.Module`. Make the four projection matrices `WQ`, `WK`, `WV`, and `WO` trainable with `nn.Parameter`. In `forward(x, y)`, use the same head splitting, scaled scores, softmax over keys, value mixing, and head merging as in Exercise 5.6. Check that when you copy in the same weights, the output matches the NumPy version with a relative error below `1e-5`.
+`x` is `(B, L1, D)` and `y` is `(B, L2, D)`. The first three weights are `(H*d, D)` and `WO` is `(D1, H*d)`. Return `(B, L1, D1)`.
+Use `permute` to order the axes and `torch.softmax(..., dim=-1)` to normalize key scores.
+Try different sequence lengths for `x` and `y`. The result should have one output for each query position in `x`.
+@7.6 Batch sequences of different lengths
+Build `TokenDataset` so `len(dataset)` gives the number of sequences and `dataset[i]` returns sequence `i` as an `int64` tensor. Write `collate_fn(batch)` for a `DataLoader`. Make every sequence as long as the longest one in the current batch by adding zeros on the right. Return the padded token IDs and an attention mask with 1 for real positions and 0 for padding. Loops over sequences are allowed.
+For a batch of `B` sequences and maximum length `K`, return two tensors shaped `(B, K)`, both with dtype `torch.int64`.
+Use the original sequence lengths to build the mask. A token ID by itself does not tell you whether a position was added as padding.
+For `[[1, 2, 3], [4]]`, the second row of token IDs should be `[4, 0, 0]` and its mask should be `[1, 0, 0]`.
+@A.3 Find the boundary halfway between two points
+Write `hyperplane(X)` to return `(theta_hat, b)` for the boundary halfway between the two distinct points in `X`. The unit normal `theta_hat` must point from the second point toward the first. A point `z` is on the boundary when `z @ theta_hat + b = 0`.
+`X` is `(2, d)`. The normal is `(d,)` and the offset is one number.
+Use the midpoint to check the offset.
+Both original points should have boundary scores of the same size but opposite signs.
+@A.4 Find the gradient of mean squared error
+Write `my_fun_derivative(X, y, theta)` to return the gradient with respect to `theta` of the average squared difference between the targets `y` and the predictions `X @ theta`. Use elementwise operations, broadcasting, and sums in your implementation.
+`X` is `(N, d)`, `y` is `(N,)`, and `theta` is `(d,)`. The gradient is `(d,)`.
+Think about the residual for each sample before combining the contributions across samples.
+If the predictions match the targets exactly, the gradient should be all zeros.
+@A.5 Analyze and compress word vectors
+Use 300 synthetic word vectors, each with 100 entries. Implement `vectors_array` to make a floating-point array, `unit_rows` to scale each row to length 1, and `similarity_range` to return the theoretical bounds on dot products between unit vectors. Implement `sim_matrix` to build the table `S` of pairwise dot products between normalized rows, `diagonal_of_similarity` to read its diagonal, and `nearest_dict` to map each token to its most similar other token. Next, implement `svd_parts` to return `(U, s, V)` from the reduced SVD of the normalized matrix `W`, with `V` untransposed. Implement `spectral_from_svd` to return `(Q, lam)` for `S`, and `fro_sq` to return the sum of squares of the entries of `S` without forming `S`. Finally, return `U[:, :r] * s[:r]` from `lowrank_factor(W, r)` and return the relative squared error of the similarity approximation for ranks 1 through 100 from `error_curve`. Plot the curve once your code passes. In your written answer, explain why `S` has rank at most 100 and is not invertible, and when a dot product equals cosine similarity.
+The input and `W` are `(300, 100)`. `S` is `(300, 300)`, its diagonal is `(300,)`, `U` and `Q` are `(300, 100)`, `V` is `(100, 100)`, and `s`, `lam`, and the error curve are `(100,)`. The rank-`r` factor is `(300, r)`. `fro_sq` returns a scalar, and `similarity_range` returns a pair of numbers.
+Break the work into three parts: normalize the vectors, compare them, then study the similarity table using the SVD of `W`.
+Check the similarity diagonal, make sure no token chooses itself, and check that the error curve ends near zero.
+@B.1 Compute Fibonacci terms with matrix powers
+Complete `My_Fib`. Store the eigenvectors `Q` and eigenvalues `lambdas` of `[[1, 1], [1, 0]]` as returned by `np.linalg.eigh`. In `compute_fib(f0, f1, indices)`, use that decomposition and broadcasting to find every requested Fibonacci term for the given starting terms. Round before converting to `np.int32`. In `plot_fib`, plot the terms against their indices with a red dashed line and `x` markers.
+`Q` is `(2, 2)` and `lambdas` is `(2,)`. For `K` indices, return an `int32` array of shape `(K,)`.
+Think about how the pair `[f1, f0]` changes when you apply the step matrix once.
+With starting terms 0 and 1, the terms at indices `0, 1, 4` should be `[0, 1, 3]`.
+@B.3 Build two PyTorch modules
+Implement `My_ReLU` and `My_MLP_Model` as subclasses of `nn.Module`. `My_ReLU` keeps positive entries and replaces negative entries with zeros. In `My_MLP_Model`, store an `nn.Sequential` as `self.layers` with a linear layer from 1 feature to 32, `nn.Tanh`, and a linear layer from 32 back to 1. Run the stack in `forward`. This question only asks you to define the modules. Do not train a model or plot a loss curve.
+ReLU keeps the shape of its input. The MLP takes `(N, 1)` and returns `(N, 1)`.
+Use `super().__init__()` before assigning layers to a module.
+Try several inputs at once. Check that there is one output per input row.
+@B.4 Prepare a dataset and fit a classifier
+Implement `my_sigmoid` and `My_Log_Reg`. Support `'GD'` and `'Newton'`, and raise `ValueError('Invalid solver')` for an unsupported solver. Start with zero coefficients and use the gradient `X.T @ (z - y)`, where `z` is the predicted probability vector. GD subtracts `lr * grad`. Newton subtracts `np.linalg.inv(H) @ grad`, where `H = X.T @ np.diag(z * (1 - z)) @ X`. Return `self` from `fit`, label probabilities of at least 0.5 as 1 using `np.where`, and have `score` return the fraction correct. Also write `prepare_titanic(df, test_size=0.2, seed=2025)`. Drop rows with missing values, use `Survived` as the label, and one-hot encode the other columns with `pd.get_dummies(..., drop_first=True, dtype=np.int8)`. Use a seeded permutation and put its first `int(N * test_size)` rows in the test set. Reset the seed with `np.random.seed()`. Fit `StandardScaler` on training features only, transform both splits, then append a column of ones to each feature matrix. Return training features, test features, training labels, and test labels in that order.
+With `d` encoded features before adding the bias column, the returned feature matrices are `(N_train, d + 1)` and `(N_test, d + 1)`. The labels are `(N_train,)` and `(N_test,)`.
+Fit preprocessing statistics on training rows only. Reuse those same statistics for the test rows.
+The last column in both splits should be all ones. The labels in this synthetic data are random, so test accuracy near chance is normal.
+@B.5 Build and compare two attention modules
+Implement `MyMHA(D, D1, H, d)` and `MyGQA(D, D1, H, G, d)` on CPU, using `nn.Parameter` for their projection matrices. In both modules, project queries from `x` and keys and values from `y`, compute scaled dot-product attention, merge the heads, and project to the output width. In MHA, there are `H` heads for queries, keys, and values. In GQA, `H` query heads share `G` key and value heads, where `H` is divisible by `G`. Use broadcasting for the sharing. Match the NumPy versions and verify that when `G == H`, the two PyTorch modules give the same result with identical weights.
+`x` is `(B, L1, D)` and `y` is `(B, L2, D)`. Both outputs are `(B, L1, D1)`. In GQA, `WQ` is `(H*d, D)`, `WK` and `WV` are `(G*d, D)`, and `WO` is `(D1, H*d)`.
+A length-one repeat axis lets each group share keys and values across query heads.
+With `G == H`, the repeat axis has length one even for the queries. This makes a useful equality check.
+@4.1 Unit vectors, projections, and what’s left over
+Think of the projection of `x` onto `v` as the shadow of `x` on the line pointing along `v`. Write `project(x, v)` and return `(e, c, proj, r)` in that order. Here `e` is a unit vector pointing along `v`, `c` tells you how far `x` goes along that direction (and can be negative), `proj` is the shadow vector, and `r` is what remains after you subtract the shadow from `x`.\n\nTry the exam example with `x = [-1, -4, 6]` and `v = [1, -2, 3]`. Assume `v` is nonzero.
+Both inputs and all three output vectors (`e`, `proj`, and `r`) have shape `(d,)`. The coefficient `c` is a scalar (one number).
+First scale `v` to length 1. The dot product of `x` and this unit vector gives the signed coefficient.
+Check that `proj + r` gives back `x` and that the dot product of `r` and `e` is close to zero.
+Projection lets you measure how much of a signal points in a direction you care about.
+@4.2 Find the boundary halfway between two points
+Write `hyperplane(X)` to find the boundary halfway between the two points stored in the rows of `X`. The boundary is a line in 2D and a plane in 3D. Return `(theta_hat, b)`, where `theta_hat` is a unit vector perpendicular to the boundary and `b` is the offset in `z @ theta_hat + b = 0`. Point `theta_hat` from the second point toward the first so the sign matches the grader. Assume the points are different.
+`X` has shape `(2, d)`. `theta_hat` has shape `(d,)`, and `b` is a scalar.
+Use the difference between the two points to get the normal direction. Choose `b` so the midpoint satisfies the boundary equation.
+Try the points `(-3, 0)` and `(3, 0)`. The boundary should pass through `(0, 0)` and have a normal pointing left.
+A boundary like this separates points that are closer to one example from points that are closer to the other.
+@4.3 Solve a system without finding the inverse
+Write `solve_system(A, b)` to find the vector `x` that satisfies `A @ x = b`. Use `np.linalg.solve` directly. The grader checks that `A @ x` is close to `b` and compares your result with `np.linalg.inv(A) @ b`.\n\nUse this Bellman system to practice.\n\n```python\nA = [[0.91, -0.72, 0], [-0.09, 1, -0.09], [0, -0.09, 0.91]]\nb = [1, 2, 0]\n```\n\nThe first entry of `x` is about `2.904`, not `2.094` as printed in the original answer key. Check it by multiplying `A @ x`.
+`A` has shape `(d, d)`. Both `b` and `x` have shape `(d,)`.
+You only need the solution vector. There is no need to calculate every entry of an inverse matrix.
+Try multiplying a `(3, 3)` matrix by a `(3,)` vector. You should get one number per row.
+Many AI problems come down to finding unknown numbers that satisfy several equations at once.
+@4.4 Find the eigenvalues of a 2×2 matrix
+Write `eig2(a, b, c, d)` for the matrix with first row `[a, b]` and second row `[c, d]`. Its eigenvalues are the two roots of `λ² − (a + d)λ + (ad − bc) = 0`. Return the larger root first. The test matrices have real eigenvalues, and the grader compares your answer with `np.linalg.eigvals`.
+The four inputs are scalars. Return a NumPy array of shape `(2,)`.
+Use the quadratic formula. The expression under the square root is the discriminant.
+Test with a diagonal matrix that has `2` and `5` on the diagonal. The output should be `[5, 2]`.
+An eigenvalue tells you how much a matrix scales a vector that stays on the same line after the transformation.
+@4.5 Use matrix powers to compute Fibonacci numbers
+Complete the `My_Fib` class. Start with `f0` and `f1`, then follow the rule that each new term is the sum of the previous two. Think of the pair `[f1, f0]` as the starting state. Multiplying by the matrix `[[1, 1], [1, 0]]` moves the state forward by one step.\n\n1. In `__init__`, use `np.linalg.eigh` to get the matrix’s eigenvalues and eigenvectors. Store them as `self.lambdas` and `self.Q`, using the eigenvectors exactly as NumPy returns them.\n2. In `compute_fib(f0, f1, indices)`, use `Q` and the powers of the eigenvalues to compute all requested terms at once. Use broadcasting to raise each eigenvalue to each requested index. Round the values before converting to `np.int32`. Use small indices so the results fit in a 32-bit integer.\n3. In `plot_fib(f0, f1, indices)`, plot the terms against their indices using a red dashed line (`--`) and `x` markers. Run the plot cell after you pass the exercise.
+`f0` and `f1` are scalars. `indices` has shape `(K,)`, and `compute_fib` returns an `int32` array of shape `(K,)`. `Q` has shape `(2, 2)` and `lambdas` has shape `(2,)`.
+In the eigenvector directions, taking a matrix power just means raising each eigenvalue to that power.
+Arrange the indices as `(K, 1)` so they broadcast against `(2,)`. The result should have one row per requested index and one column per eigenvalue.
+Matrix powers let you calculate where a system will be after many steps without simulating each step one at a time.
+@4.6 Take a symmetric matrix apart and put it back together
+Write `spectral(A)` for a symmetric matrix `A` (one that equals `A.T`). Return `(lam, Q)`, where `lam` holds the eigenvalues and the columns of `Q` hold the matching eigenvectors. Check that `Q @ np.diag(lam) @ Q.T` gives back `A` and `Q.T @ Q` gives the identity matrix, up to rounding. The grader accepts eigenvectors with either sign.
+`A` and `Q` have shape `(d, d)`. `lam` has shape `(d,)`.
+`np.linalg.eigh` is designed for symmetric matrices. Each column of `Q` goes with the eigenvalue at the same index in `lam`.
+`np.diag(lam)` turns the `(d,)` array into a `(d, d)` matrix. Check that the reconstructed result has the same shape as `A`.
+This decomposition shows the directions a symmetric matrix scales and how strongly it scales each one.
+@4.7 Get the right shapes from SVD
+Write `svd_parts(W)` to return `(U, s, V)` using the reduced singular value decomposition (SVD). NumPy returns `(U, s, Vt)`, where `Vt` is the transpose of `V`. Your function must return `V` itself. The grader checks that the singular values are nonnegative and ordered from largest to smallest, and that `(U * s) @ V.T` gives back `W`. Flipping the signs of matching singular vectors can still give the same reconstruction.
+`W` has shape `(N, d)`, with `N >= d`. Return `U` with shape `(N, d)`, `s` with shape `(d,)`, and `V` with shape `(d, d)`.
+Use the reduced SVD so `U` has only `d` columns. Pay attention to whether the function asks for `V` or `Vt`.
+In `U * s`, each entry in `s` scales one column of `U`. Multiplying by `V.T` then gives a matrix of shape `(N, d)`.
+SVD can break a rectangular data table into directions and strengths, even when the table is not a square matrix.
+@4.8 Use the SVD of W to understand W @ W.T
+Let `S = W @ W.T`. Use the reduced SVD of `W` to write two functions.\n\n1. `spectral_from_svd(W)` returns `(Q, lam)`. Use `Q = U` and `lam = s**2`. The grader checks that `Q @ np.diag(lam) @ Q.T` gives back `S`.\n2. `fro_sq(W)` returns the sum of the squares of all the entries in `S`. This is the **squared Frobenius norm** of `S`, not of `W`. Compute it as `np.sum(s**4)` instead of forming `S`.
+`W` has shape `(N, d)`. With `k = min(N, d)`, `Q` has shape `(N, k)` and `lam` has shape `(k,)`. `fro_sq` returns a scalar.
+The eigenvalues of `S` represented in the reduced decomposition are the squared singular values of `W`. Squaring those values again explains the fourth powers.
+For `W` of shape `(5, 2)`, the reduced `Q` has shape `(5, 2)`, but the reconstructed `S` has shape `(5, 5)`.
+If `W` contains data vectors as rows, `W @ W.T` stores the dot product between every pair. SVD lets you learn about that larger table from `W` itself.
+@4.9 Keep the strongest directions and measure the error
+Let `S = W @ W.T`. Keep only the first `r` singular directions of `W` by setting `W_r = U[:, :r] * s[:r]` and `S_r = W_r @ W_r.T`. Write `lowrank_error(W, r)` to return the squared Frobenius error of `S_r` relative to `S`. The grader compares it with `1 - np.sum(s[:r]**4) / np.sum(s**4)`.\n\nWrite `error_curve(W)` to return one error for every rank from `1` through `d`. The errors should never rise as you keep more directions, and the final error should be zero up to rounding. Run the plot cell after you pass the exercise.
+`W` has shape `(N, d)`, with `N >= d`. `lowrank_error` returns a scalar, and `error_curve` returns an array of shape `(d,)`.
+The fourth powers measure error for `S = W @ W.T`. If you were measuring the corresponding error for `W` itself, you would use squared singular values instead.
+Use a running sum of `s**4` to get one value per rank. The array starts at index `0`, but that first entry is for rank `1`.
+The curve helps you decide how many directions to keep when you want a smaller representation without losing too much information.
+@4.10 Factor repeated weights for an attention model
+Write `GQA_2_MLA(W)` to represent a larger weight matrix as the product of two smaller matrices. The larger matrix is made by stacking `D // r` copies of `W` vertically. Assume `r` divides `D` evenly.\n\nReturn `(W_DKV, W_UM)` in that order. The grader multiplies them in the opposite order, `W_UM @ W_DKV`, and checks that the result matches the stacked matrix. More than one factor pair is valid.
+`W` and `W_DKV` have shape `(r, D)`. `W_UM` has shape `(D, r)`. Their product `W_UM @ W_DKV` has shape `(D, D)`.
+Take the SVD of the stacked matrix. Keep at most `r` singular directions and absorb the singular values into the factor on the right.
+If `W` has shape `(4, 24)`, stack six copies. The product should have shape `(24, 24)`.
+Attention models can use a small intermediate representation to reproduce the effect of a much larger weight matrix.
+@4.11 Use rank to understand a polynomial kernel
+Write `kernel_rank(x)` to build a matrix that compares every pair of numbers in `x`. For the entry at row `i` and column `j`, let `p = x[i] * x[j]` and set that entry to `(1 + p + 2*p**2)**2`. Use `np.linalg.matrix_rank` to return the rank of this matrix.\n\nFor the test cases with at least six distinct, moderately sized inputs, the rank is 5. The square kernel matrix therefore has a determinant of zero in exact arithmetic, though a numerical result may be slightly different. You only need to return the rank.
+`x` has shape `(N,)`. The kernel matrix has shape `(N, N)`, and the function returns a single integer.
+The kernel uses powers from 0 to 4. That gives it at most five independent feature directions.
+Think of the pairwise products as multiplying an `(N, 1)` array by a `(1, N)` array element by element.
+Rank tells you how many independent directions a matrix contains, even when the matrix itself is much larger.
+@4.12 Measure distances two ways, then run one k-means step
+Complete three functions.\n\n1. `pairwise_sq_dist(A, B)` returns two tables of squared distances between the rows of `A` and the rows of `B`. First use `||a||² + ||b||² − 2(a · b)`, where `a · b` is the dot product. Then use broadcasting to subtract every pair of rows, square the coordinate differences, and sum along the feature axis. Return the table from the dot-product method first.\n2. `kmeans_assign(X, C)` finds the closest center in `C` for each point in `X`. Return one center index per point.\n3. `kmeans_update(X, labels, k)` computes each new center by averaging the points assigned to it. Return the centers in label order from `0` through `k - 1`. Assume every cluster has at least one point.\n\nFor the IAIO table, start with centers `(1.90, 0.97)` and `(3.17, 4.96)`. The expected labels are `[0, 0, 0, 0, 0, 1, 1, 1, 1, 1]`. The new centers are approximately `(1.886, 1.528)` and `(4.178, 3.778)`.
+`A` has shape `(M, d)` and `B` has shape `(N, d)`. Both distance tables have shape `(M, N)`. For k-means, `X` has shape `(M, d)`, `C` and the updated centers have shape `(k, d)`, and the labels have shape `(M,)`.
+You do not need the square root to find the nearest center. The smallest squared distance points to the same center as the smallest distance.
+Broadcasting the row differences gives shape `(M, N, d)`. Sum along the last axis to get one squared distance per pair. In the k-means distance table, pick the smallest entry across each row.
+K-means alternates between assigning each point to its closest center and moving each center to the average of its assigned points.

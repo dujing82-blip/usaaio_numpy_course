@@ -226,7 +226,7 @@ def evaluate(namespace,id,quiet=False):
             for target,rules in targets.items():
                 bad = check_rules(resolve(namespace,target),**rules)
                 if bad:
-                    print(f"RULE VIOLATION in {target}: {', '.join(bad)} -> 0 points on the real exam")
+                    print(f"RULE VIOLATION in {target}: {', '.join(bad)} — check the rules for this exercise.")
                     raise AssertionError('rule check failed')
             env = dict(globals(),rng=np.random.default_rng(2026))
             if id.startswith('7.') or id.startswith('B.'):
@@ -255,7 +255,7 @@ def evaluate(namespace,id,quiet=False):
             results.append(False)
     result = bool(results) and all(results)
     if not quiet:
-        print(f'Exercise {id}: '+('ALL PASS' if result else 'not yet'))
+        print(f'Exercise {id}: '+('ALL PASS' if result else 'Some checks did not pass.'))
     return result
 
 def lowrank_probe(ns,args):

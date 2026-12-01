@@ -1,14 +1,13 @@
-# Mock-exam rules
+# How to take a mock exam
 
-Use a CPU runtime. You have 60 minutes for each mock.
+Use a CPU runtime. Run Setup before you start the 60-minute timer. These are practice exams adapted from past problems, not official USAAIO papers.
 
-- Run the provided setup cell first. No other imports, including temporary imports.
-- Edit solution stubs only; do not edit graders or read reference implementations.
-- A no-loop task bans for/while and all comprehensions. An explicit iteration/epoch loop is allowed only where stated.
-- PURE tasks ban loops, np.linalg, @, dot/matmul/einsum-style substitutes, and transpose operations.
-- Return the exact shape and integer dtype. Keep seeded randomness and requested seed resets.
-- Print only requested summaries, with four decimal places when stated.
-- GQA must broadcast K/V rather than copying them.
-- Write your shape prediction before running code. Review written reasoning and plots after grading.
+- Use only the imports already in Setup. Do not add imports, even temporarily.
+- Edit the answer cells only. Keep the hints and instructor answers closed until you finish.
+- When a task says no loops, that includes `for`, `while`, and comprehensions. Use one explicit training loop only where the task allows it.
+- A task marked `PURE` bans loops, `np.linalg`, `@`, matrix-product functions such as `dot` and `einsum`, and transpose operations.
+- Follow the requested output shape, data type, random seed, and seed reset. Round printed values to four decimal places when asked.
+- In grouped-query attention, share keys and values through broadcasting. Do not copy them to make more heads.
+- Write down your shape predictions before running your code. After grading, check your written reasoning and plots yourself.
 
-These are adapted practice exams, not official USAAIO exam papers. Static checks catch common mistakes, not deliberate circumvention. The code score gives each problem's points only when all its components pass; explanations and plot styling require self-review. Each paper sums to 100 points.
+Each exam is worth 100 points. A problem earns its points only when every checked part passes. The grader can catch common rule violations, but it cannot check everything you write.
